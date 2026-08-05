@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description">
+  <title id="title">Cellular Handover Simulator demo visualizer</title>
+  <desc id="description">A connected green client near tower B on a labelled unit grid, with tower A and tower C on either side.</desc>
+  <rect width="1200" height="675" fill="#191f28"/>
+  <g stroke="#303946" stroke-width="1">
+    <path d="M75 80V605 M180 80V605 M285 80V605 M390 80V605 M495 80V605 M600 80V605 M705 80V605 M810 80V605 M915 80V605 M1020 80V605 M1125 80V605"/>
+    <path d="M75 80H1125 M75 185H1125 M75 290H1125 M75 395H1125 M75 500H1125 M75 605H1125"/>
+  </g>
+  <g stroke="#647082" stroke-width="2">
+    <path d="M75 395H1125"/>
+    <path d="M75 80V605"/>
+  </g>
+  <g fill="#919baa" font-family="system-ui, sans-serif" font-size="16">
+    <text x="68" y="630">0m</text>
+    <text x="573" y="630">500m</text>
+    <text x="1085" y="630">1000m</text>
+  </g>
+  <path d="M96 374 C310 355 450 345 600 374 C755 350 895 355 1104 374" fill="none" stroke="#718096" stroke-width="3" stroke-dasharray="10 8"/>
+  <path d="M600 374L600 395" stroke="#607084" stroke-width="3"/>
+  <g fill="#3498db" stroke="#e1e6ee" stroke-width="3">
+    <path d="M75 374L60 401H90Z"/>
+    <path d="M600 374L585 401H615Z"/>
+    <path d="M1125 374L1110 401H1140Z"/>
+  </g>
+  <circle cx="600" cy="374" r="11" fill="#2ecc71" stroke="#e1e6ee" stroke-width="3"/>
+  <g fill="#e1e6ee" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+    <text x="75" y="430">tower-a</text>
+    <text x="600" y="430">tower-b</text>
+    <text x="1125" y="430">tower-c</text>
+    <text x="600" y="344">client-01</text>
+  </g>
+  <text x="40" y="45" fill="#f5f7fa" font-family="system-ui, sans-serif" font-size="25" font-weight="600">three-tower-handover - 15000 ms</text>
+  <g transform="translate(820 26)" font-family="system-ui, sans-serif" font-size="16" fill="#d7dde6">
+    <circle cx="12" cy="12" r="8" fill="#2ecc71"/><text x="28" y="17">connected client</text>
+    <circle cx="184" cy="12" r="8" fill="#e74c3c"/><text x="200" y="17">disconnected client</text>
+  </g>
+</svg>

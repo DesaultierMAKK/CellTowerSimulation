@@ -1,0 +1,8 @@
+.git
+.github
+.agents
+build
+results
+tmp
+*.pdf
+*.zip

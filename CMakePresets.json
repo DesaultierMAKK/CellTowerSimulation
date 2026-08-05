@@ -1,0 +1,145 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BUILD_TESTING": "ON",
+        "CELLSIM_FETCH_DEPENDENCIES": "ON"
+      }
+    },
+    {
+      "name": "dev",
+      "inherits": "base",
+      "displayName": "Development",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "offline",
+      "inherits": "dev",
+      "displayName": "Offline smoke build",
+      "cacheVariables": {
+        "CELLSIM_ENABLE_GTEST": "OFF",
+        "CELLSIM_ENABLE_JSON": "OFF",
+        "CELLSIM_FETCH_DEPENDENCIES": "OFF",
+        "CELLSIM_ENABLE_GUI": "OFF"
+      }
+    },
+    {
+      "name": "release",
+      "inherits": "base",
+      "displayName": "Release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "asan",
+      "inherits": "dev",
+      "displayName": "Address and undefined behaviour sanitizers",
+      "cacheVariables": {
+        "CELLSIM_ENABLE_ASAN": "ON",
+        "CELLSIM_ENABLE_UBSAN": "ON",
+        "CELLSIM_ENABLE_GUI": "OFF"
+      }
+    },
+    {
+      "name": "tsan",
+      "inherits": "dev",
+      "displayName": "Thread sanitizer",
+      "cacheVariables": {
+        "CELLSIM_ENABLE_TSAN": "ON",
+        "CELLSIM_ENABLE_GUI": "OFF"
+      }
+    },
+    {
+      "name": "tidy",
+      "inherits": "dev",
+      "displayName": "Clang-Tidy",
+      "cacheVariables": {
+        "BUILD_TESTING": "OFF",
+        "CELLSIM_ENABLE_GTEST": "OFF",
+        "CELLSIM_ENABLE_GUI": "OFF",
+        "CELLSIM_ENABLE_CLANG_TIDY": "ON",
+        "CELLSIM_WARNINGS_AS_ERRORS": "ON"
+      }
+    },
+    {
+      "name": "coverage",
+      "inherits": "dev",
+      "displayName": "GCC line coverage",
+      "cacheVariables": {
+        "CELLSIM_ENABLE_GUI": "OFF",
+        "CELLSIM_ENABLE_COVERAGE": "ON"
+      }
+    },
+    {
+      "name": "gui-smoke",
+      "inherits": "dev",
+      "displayName": "SFML GUI smoke",
+      "cacheVariables": {
+        "CELLSIM_ENABLE_GTEST": "OFF",
+        "CELLSIM_ENABLE_GUI": "ON",
+        "CELLSIM_ENABLE_GUI_SMOKE_TEST": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {"name": "dev", "configurePreset": "dev"},
+    {"name": "offline", "configurePreset": "offline"},
+    {"name": "release", "configurePreset": "release"},
+    {"name": "asan", "configurePreset": "asan"},
+    {"name": "tsan", "configurePreset": "tsan"},
+    {"name": "tidy", "configurePreset": "tidy"},
+    {"name": "coverage", "configurePreset": "coverage"},
+    {"name": "gui-smoke", "configurePreset": "gui-smoke"}
+  ],
+  "testPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev",
+      "output": {"outputOnFailure": true}
+    },
+    {
+      "name": "offline",
+      "configurePreset": "offline",
+      "output": {"outputOnFailure": true}
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {"outputOnFailure": true}
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan",
+      "output": {"outputOnFailure": true}
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan",
+      "output": {"outputOnFailure": true}
+    },
+    {
+      "name": "coverage",
+      "configurePreset": "coverage",
+      "output": {"outputOnFailure": true}
+    },
+    {
+      "name": "gui-smoke",
+      "configurePreset": "gui-smoke",
+      "output": {"outputOnFailure": true}
+    }
+  ]
+}

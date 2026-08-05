@@ -1,0 +1,31 @@
+# Build output
+/build/
+/out/
+
+# Simulation output
+/results/*
+!/results/.gitkeep
+
+# CMake and coverage
+CMakeUserPresets.json
+compile_commands.json
+Testing/
+coverage/
+*.gcda
+*.gcno
+*.gcov
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Generated binaries and crash output
+/cell-sim
+/cellsim_*_tests
+/core
+/core.*
+*.profraw
